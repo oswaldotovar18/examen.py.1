@@ -1,0 +1,36 @@
+# 1. Estructura de Datos: Lista de tuplas con registros de estudiantes
+registros_estudiantes = [
+    ('Ana', 'Matemáticas', 98, 95),     # Calificación alta, asistencia alta -> Cuadro de honor
+    ('Luis', 'Física', 65, 90),         # Calificación baja, asistencia alta -> Reprobado
+    ('Sofía', 'Química', 88, 75),       # Calificación alta, asistencia baja -> Reprobado por inasistencia
+    ('Carlos', 'Historia', 80, 85),     # Calificación media, asistencia media -> Aprobado
+    ('Elena', 'Literatura', 95, 92),    # Calificación alta, asistencia alta -> Cuadro de honor
+    ('Javier',s 'Arte', 75, 82)          # Calificación media, asistencia media -> Aprobado
+]
+
+# 2. Listas de Clasificación: Listas vacías para almacenar los nombres
+aprobados = []
+reprobados = []
+cuadro_de_honor = []
+
+# 3. Bucle y Lógica Condicional: Iterar y clasificar a los estudiantes
+for nombre, materia, calificacion, asistencia in registros_estudiantes:
+    # Falla por Inasistencia: Asistencia menor al 80%
+    if asistencia < 80:
+        reprobados.append(nombre)
+    # Falla por Nota: Calificación menor a 70
+    elif calificacion < 70:
+        reprobados.append(nombre)
+    # Cuadro de Honor: Calificación de 95 o más
+    elif calificacion >= 95:
+        cuadro_de_honor.append(nombre)
+        aprobados.append(nombre)
+    # Aprobado Regular: Cumple con los requisitos mínimos
+    else:
+        aprobados.append(nombre)
+
+# 4. Reporte Final: Imprimir el contenido de las listas
+print("--- Reporte de Clasificación Estudiantil ---")
+print(f"Aprobados: {aprobados}")
+print(f"Reprobados: {reprobados}")
+print(f"Cuadro de Honor: {cuadro_de_honor}")
